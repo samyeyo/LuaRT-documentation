@@ -178,7 +178,14 @@
             <p>A read-only <code>string</code> property containing the last error message from XML operation, or <code>nil</code> if no error occured.</p>
             <p class="has-text-weight-medium is-size-6 mt-6 mb-0" style="color: #004080">Example</p>
             <div class="language-lua mr-6 ml-6"><code>
-{{example}}
+--! luart-extensions
+import xml
+
+-- try to parse invalid XML content
+local root = xml.decode("&lt;root&gt;&lt;unclosed&gt;&lt;/root&gt;")
+if not root then
+    print(xml.error)
+end
             </code></div>
             </div>
 	      </div>

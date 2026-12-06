@@ -178,7 +178,17 @@
             <p><br><br>Sets/gets the stop bits mode of the serial port. <br>Stop bits in serial communication indicate the end of a data packet. They help synchronize the sender and receiver, ensuring proper data transmission. The following values are supported:<ul><li><code>"one"</code>: 1 stop bit, used in most serial communications</li><li><code>"one5"</code>: 1.5 stop bits, rarely used, mainly in older systems</li><li><code>"two"</code>: 2 stop bits, provides extra timing buffer (useful for slower devices)</li></ul><article class="message is-info" style="margin-left: 15%; margin-right: 15%"><div class="message-body">If the current stopbits state cannot be retrieved, this property returns <code>nil</code></article></p>
             <p class="has-text-weight-medium is-size-6 mt-6 mb-0" style="color: #004080">Example</p>
             <div class="language-lua mr-6 ml-6"><code>
-{{example}}
+--! luart-extensions
+import serial
+
+local COM1 = serial.Port("COM1")
+if COM1:open() then
+  COM1.stopbits = "one"
+  print("COM1 stopbits : "..tostring(COM1.stopbits))
+  COM1:close()
+else
+  print("Failed to open COM1 serial port")
+end
             </code></div>
             </div>
 	      </div>

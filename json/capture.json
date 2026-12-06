@@ -3,8 +3,13 @@
   "__type": "module",
   "__description": "The capture module provides camera live preview, snapshot, and video recording capabilities",
   "__tinydesc": "Camera capture, live preview, snapshot and video recording",
+  "__filename": "index.html",
   "__color": "09C833",
-  "__kind": "module",
+  "__kind": {
+    "isdesktop": true,
+    "isconsole": false,
+    "iscore": false
+  },
   "__icon": "<span class=\"icon bd-link-icon mr-1\" style=\"font-size: 0.8em\"><i class=\"fas fa-video\" style=\"color:#09C833; vertical-align: top\"></i></span>",
 
   "devices": {
@@ -97,6 +102,7 @@
     "aspect": {
       "__kind": "property",
       "__name": "aspect",
+      "__access": "read/write",
       "__tinydesc": "Get or set the preview aspect ratio mode",
       "__description": "Controls how the live camera preview is scaled inside the Camera widget. Accepted values are:<ul><li><code>\"stretch\"</code>: the camera image is stretched to fill the entire widget area, ignoring the original aspect ratio</li><li><code>\"4x3\"</code>: the image is letterboxed horizontally to preserve a 4:3 aspect ratio</li><li><code>\"16x9\"</code>: the image is letterboxed vertically to preserve a 16:9 aspect ratio</li></ul>",
       "__results": "<span style=\"color:#EA6AC3\">string</span>",
@@ -129,6 +135,7 @@
     "border": {
       "__kind": "property",
       "__name": "border",
+      "__access": "read/write",
       "__tinydesc": "Get or set the Camera widget border visibility (widget only)",
       "__description": "<article class=\"message is-warning is-small mt-0 mb-6\" style=\"margin-left: 10%; margin-right: 10%\"><div class=\"message-header mb-0\"><p><i class=\"fas fa-exclamation-triangle\"></i> widget only</p></div><div class=\"message-body mb-0 is-size-7\">This property is only available when the <code>ui</code> module is loaded <b>before</b> <code>capture</code> and Camera is used as a widget. Accessing it in object mode will raise an error.</div></article>Controls whether the Camera widget displays a border.<br>Returns <code>true</code> if the widget border is visible, <code>false</code> otherwise. Set to <code>true</code> to show the border or <code>false</code> to hide it.",
       "__results": "<span style=\"color:#ae81ff\">boolean</span>",
@@ -186,7 +193,7 @@
       "__access": "readonly",
       "__tinydesc": "Get the Camera widget's parent widget (widget only)",
       "__description": "<article class=\"message is-warning is-small mt-0 mb-6\" style=\"margin-left: 10%; margin-right: 10%\"><div class=\"message-header mb-0\"><p><i class=\"fas fa-exclamation-triangle\"></i> widget only</p></div><div class=\"message-body mb-0 is-size-7\">This property is only available when the <code>ui</code> module is loaded <b>before</b> <code>capture</code> and Camera is used as a widget. Accessing it in object mode will raise an error.</div></article>Get the parent widget that owns the Camera widget.",
-      "__results": "<a href=\"./Window.html\"><i class=\"far fa-window-maximize\" style=\"color:#2187E7\"></i> Window</a> | <a href=\"./Panel.html\"><i class=\"fas fa-expand\" style=\"color:#2187E7\"></i> Panel</a> | <a href=\"./Groupbox.html\"><i class=\"far fa-square\" style=\"color:#2187E7\"></i> Groupbox</a>",
+      "__results": "<a href=\"../ui/Window.html\"><i class=\"far fa-window-maximize\" style=\"color:#2187E7\"></i> Window</a> | <a href=\"../ui/Panel.html\"><i class=\"fas fa-expand\" style=\"color:#2187E7\"></i> Panel</a> | <a href=\"../ui/Groupbox.html\"><i class=\"far fa-square\" style=\"color:#2187E7\"></i> Groupbox</a>",
       "__example": "--! luart-extensions\nimport ui, capture\n\nlocal win = ui.Window(\"Camera.parent sample\", \"fixed\", 640, 520)\nlocal cam = ui.Camera(win, 10, 10, 620, 460)\n\nprint(\"Camera parent is a \"..type(cam.parent))\n\nawait win:showasync()",
       "__filename": "Camera-parent.html"
     },

@@ -178,7 +178,11 @@
             <p>Controls how frequently the scheduler pauses to release CPU resources, defaulting to <code>1</code>. A higher idleThreshold value reduces how often the scheduler pauses, prioritizing responsiveness for tasks at the cost of slightly higher CPU usage.<br>A lower value increases pausing frequency, reducing CPU usage but may introduce minor delays in task execution.</p>
             <p class="has-text-weight-medium is-size-6 mt-6 mb-0" style="color: #004080">Example</p>
             <div class="language-lua mr-6 ml-6"><code>
-{{example}}
+-- display the current scheduler idle interval
+print(sys.idleThreshold)
+
+-- make the scheduler pause less often
+sys.idleThreshold = 10
             </code></div>
             </div>
 	      </div>

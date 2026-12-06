@@ -178,7 +178,16 @@
             <p><br><br>Checks if the serial port is open, returning <code>true</code> or <code>false</code> otherwise.</p>
             <p class="has-text-weight-medium is-size-6 mt-6 mb-0" style="color: #004080">Example</p>
             <div class="language-lua mr-6 ml-6"><code>
-{{example}}
+--! luart-extensions
+import serial
+
+local COM1 = serial.Port("COM1")
+if COM1:open() then
+  print("COM1 is open : "..tostring(COM1.isopen))
+  COM1:close()
+else
+  print("Failed to open COM1 serial port")
+end
             </code></div>
             </div>
 	      </div>

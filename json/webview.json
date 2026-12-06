@@ -155,6 +155,7 @@
       "__description": "<br>This event is fired when the current web page asks to enable or disable fullscreen mode.<br>",
       "__kind": "event",
       "__tinydesc": "Event fired when the web page ask for a fullscreen switch.",
+      "__example": "--! luart-extensions\nimport ui\nrequire \"webview\"\n\n-- create a simple window\nlocal win = ui.Window(\"Webview:onFullScreenChange() sample\", 640, 480)\nlocal Webview = ui.Webview(win, { url = \"https://www.luart.org\" })\nWebview.align = \"all\"\n\n-- switch the window to fullscreen when the page asks for it\nfunction Webview:onFullScreenChange(isfullscreen)\n    win.fullscreen = isfullscreen\nend\n\nawait win:showasync()",
       "__filename": "Webview-onFullScreenChange.html"
     },
     "title": {
@@ -194,6 +195,7 @@
       "__description": "<br>This event is fired when the Webview is shown (with a call to <a href=\"./Webview-show.html\">Webview:show()</a> or setting the <a href=\"./Webview-visible.html\">Webview.visible</a> property to <span style=\"color:#ae81ff\">true</span>).",
       "__kind": "event",
       "__tinydesc": "Event fired when Webview is shown",
+      "__example": "--! luart-extensions\nimport ui\nrequire \"webview\"\n\n-- create a simple window\nlocal win = ui.Window(\"Webview:onShow() sample\", 640, 480)\nlocal Webview = ui.Webview(win, { url = \"https://www.luart.org\" })\nWebview.align = \"all\"\nWebview:hide()\n\n-- set a onShow() event\nfunction Webview:onShow()\n    print(\"Webview is now shown\")\nend\n\nwin:show()\nsys.sleep(1000)\nWebview:show()\nawait win:showasync()",
       "__filename": "Webview-onShow.html"
     },
     "__tinydesc": "Object representation of the Microsoft Edge Webview2 component",
@@ -242,6 +244,7 @@
       "__description": "<br>Stop the current web page loading.",
       "__kind": "method",
       "__tinydesc": "Stops web page loading",
+      "__example": "--! luart-extensions\nimport ui\nrequire \"webview\"\n\n-- create a simple window\nlocal win = ui.Window(\"Webview:stop() sample\", 640, 480)\nlocal Webview = ui.Webview(win, { url = \"https://www.luart.org\" })\nWebview.align = \"all\"\n\n-- stop the page loading after 1 second\nsys.sleep(1000)\nWebview:stop()\n\nawait win:showasync()",
       "__filename": "Webview-stop.html"
     },
     "useragent": {
@@ -361,6 +364,7 @@
       "__description": "<br>This event is fired when the Webview is hidden (with a call to <a href=\"./Webview-hide.html\">Webview:hide()</a> or setting the <a href=\"./Webview-visible.html\">Webview.visible</a> property to <span style=\"color:#ae81ff\">false</span>).",
       "__kind": "event",
       "__tinydesc": "Event fired when Webview is hidden",
+      "__example": "--! luart-extensions\nimport ui\nrequire \"webview\"\n\n-- create a simple window\nlocal win = ui.Window(\"Webview:onHide() sample\", 640, 480)\nlocal Webview = ui.Webview(win, { url = \"https://www.luart.org\" })\nWebview.align = \"all\"\n\n-- set a onHide() event\nfunction Webview:onHide()\n    print(\"Webview is now hidden\")\nend\n\nwin:show()\nsys.sleep(1000)\nWebview:hide()\nawait win:showasync()",
       "__filename": "Webview-onHide.html"
     },
     "x": {
@@ -531,7 +535,7 @@
         }
       ],
       "__name": "constructor",
-      "__description": "<br>The Webview constructor returns a Webview instance representing a Microsoft Edge Webview2 component.<br><article class=\"message is-warning\" style=\"margin-left: 5%; margin-right: 15%\"><div class=\"message-body\">A just constructed Webview widget does not mean it is ready to be used.<br>In particular, during the widget construction process, it can be displayed while it is still initializing.<br>Once initialized, the Webview widget will throw a <a href=\"Webview-onReady\">Webview.onReady()</a> event, particularly useful to start using the Webview widget.</div></article>",
+      "__description": "<br>The Webview constructor returns a Webview instance representing a Microsoft Edge Webview2 component.<br><article class=\"message is-warning\" style=\"margin-left: 5%; margin-right: 15%\"><div class=\"message-body\">A just constructed Webview widget does not mean it is ready to be used.<br>In particular, during the widget construction process, it can be displayed while it is still initializing.<br>Once initialized, the Webview widget will throw a <a href=\"Webview-onReady.html\">Webview.onReady()</a> event, particularly useful to start using the Webview widget.</div></article>",
       "__example": "--! luart-extensions\nimport ui\nrequire \"webview\"\n\n-- create a simple Window\nlocal win = ui.Window(\"Webview.constructor() sample\", 320, 200)\n\n-- create a Webview on this window\nlocal Webview = ui.Webview(win, { url = \"https://www.luart.org\" })\nWebview.align = \"all\"\n\nawait win:showasync()",
       "__tinydesc": "Webview object constructor",
       "__filename": "Webview-constructor.html"
@@ -608,17 +612,6 @@
       "__example": "--! luart-extensions\nimport ui\nrequire \"webview\"\n\n-- create a simple Webview \nlocal win = ui.Window(\"Webview.visible sample\", 640, 480)\nlocal Webview = ui.Webview(win, { url = \"https://www.google.com\" }, 0, 50, 640, 430)\n\nlocal button = ui.Button(win, \"Click to hide Webview for 2sec\")\nbutton:center()\nbutton.y = 10\n\n-- hides the Webview and shows it again after 2 sec\nfunction button:onClick()\n  Webview.visible = false\n  button.enabled = false\n  sleep(2000)\n  button.enabled = true\n  Webview.visible = true\nend\n\nawait win:showasync()",
       "__tinydesc": "Controls whether the Webview appears on screen",
       "__filename": "Webview-visible.html"
-    },
-    "hide": {
-      "__returns": "This function returns no value.",
-      "__name": "hide",
-      "__example": "--! luart-extensions\nimport ui\nrequire \"webview\"\n\n-- create a simple Webview \nlocal win = ui.Window(\"Webview.visible sample\", 640, 480)\nlocal Webview = ui.Webview(win, { url = \"https://www.google.com\" }, 0, 50, 640, 430)\n\nlocal button = ui.Button(win, \"Hide the Webview widget\")\nbutton:center()\nbutton.y = 10\n\nwin:show()\n\nfunction button:onClick()\n  Webview:hide()\nend\n\nwhile win.visible do\n  ui.update()\nend",
-      "__results": "<span>-</span>",
-      "__kind": "method",
-      "__params": {},
-      "__description": "<br>Hide the Webview widget.",
-      "__tinydesc": "Hides the Webview",
-      "__filename": "Webview-hide.html"
     }
   },
   "__kind": {

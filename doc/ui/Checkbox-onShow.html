@@ -189,7 +189,23 @@
     <div class="content has-text-centered">
             <p class="has-text-weight-medium is-size-6 mt-5 mb-0" style="color: #004080">Example</p>
             <div class="language-lua mr-6 ml-6"><code>
-{{example}}
+--! luart-extensions
+import ui
+
+-- create a window
+local win = ui.Window("Checkbox:onShow() sample", 320, 200)
+local checkbox = ui.Checkbox(win, "Enable option", 90, 80)
+checkbox:hide()
+
+-- set a onShow() event
+function checkbox:onShow()
+    print("Checkbox is now shown")
+end
+
+win:show()
+sys.sleep(1000)
+checkbox:show()
+await win:showasync()
             </code></div>
             </div>
 	      </div>

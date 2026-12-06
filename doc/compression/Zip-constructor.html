@@ -180,7 +180,7 @@
 	            <p class="has-text-weight-medium is-size-6 mt-2 mb-0"><span style="color: #606060">file</span></p>
                 <p>A <span style="color:#EA6AC3">string</span> or a <a href="../sys/File.html"><i class="fas fa-file"></i> File</a> object, representing the ZIP archive to be opened.
                     <p class="has-text-weight-medium is-size-6 mt-2 mb-0"><span style="color: #EA6AC3">[mode]</span></p>
-                An optional string that indicate the open mode :<ul><li><span style="color:#EA6AC3">"read"</span> : The zip archive is open for reading (the zip archive must exist). It's the default mode.</li><li><span style="color:#EA6AC3">"append"</span> : The zip archive is open for appending (the zip archive must exist).</li><li><span style="color:#EA6AC3">"write"</span> : The zip archive is open for writing (the zip archive is created and overwrites any previous existing archive).</li><li><span style="color:#EA6AC3">"delete"</span> : The zip archive is open for deleting (<a href="Zip-delete">Zip.delete()</a> can be used to delete entries).</li></ul>
+                An optional string that indicate the open mode :<ul><li><span style="color:#EA6AC3">"read"</span> : The zip archive is open for reading (the zip archive must exist). It's the default mode.</li><li><span style="color:#EA6AC3">"append"</span> : The zip archive is open for appending (the zip archive must exist).</li><li><span style="color:#EA6AC3">"write"</span> : The zip archive is open for writing (the zip archive is created and overwrites any previous existing archive).</li><li><span style="color:#EA6AC3">"delete"</span> : The zip archive is open for deleting (<a href="Zip-remove.html">Zip:remove()</a> can be used to delete entries).</li></ul>
                     <p class="has-text-weight-medium is-size-6 mt-2 mb-0"><span style="color: #ae81ff">[level]</span></p>
                 An optional number that indicate the compression level, from <span style="color:#ae81ff">0</span> (no compression) to <span style="color:#ae81ff">10</span> (maximum compression level), defaulting to <span style="color:#ae81ff">6</span>.
         
@@ -188,7 +188,17 @@
             The constructor returns a new <a href="Zip.html"><i class="fas fas fa-archive"></i> Zip</a> instance.
             <p class="has-text-weight-medium is-size-6 mt-5 mb-0" style="color: #004080">Example</p>
             <div class="language-lua mr-6 ml-6"><code>
-{{example}}
+--! luart-extensions
+import compression
+
+-- create a new ZIP archive
+local zip = compression.Zip("archive.zip", "write")
+
+-- add a file to the archive
+zip:write("readme.txt")
+
+-- close the archive
+zip:close()
             </code></div>
             </div>
 	      </div>

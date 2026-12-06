@@ -189,7 +189,22 @@
     <div class="content has-text-centered">
             <p class="has-text-weight-medium is-size-6 mt-5 mb-0" style="color: #004080">Example</p>
             <div class="language-lua mr-6 ml-6"><code>
-{{example}}
+--! luart-extensions
+import ui
+
+-- create a window
+local win = ui.Window("List:onHide() sample", 320, 200)
+local list = ui.List(win, {"Item 1", "Item 2", "Item 3"}, 90, 60)
+
+-- set a onHide() event
+function list:onHide()
+    print("List is now hidden")
+end
+
+win:show()
+sys.sleep(1000)
+list:hide()
+await win:showasync()
             </code></div>
             </div>
 	      </div>

@@ -189,7 +189,22 @@
     <div class="content has-text-centered">
             <p class="has-text-weight-medium is-size-6 mt-5 mb-0" style="color: #004080">Example</p>
             <div class="language-lua mr-6 ml-6"><code>
-{{example}}
+--! luart-extensions
+import ui
+
+-- create a window
+local win = ui.Window("Picture:onHide() sample", 320, 200)
+local picture = ui.Picture(win, "examples/LuaRT.png", 90, 40)
+
+-- set a onHide() event
+function picture:onHide()
+    print("Picture is now hidden")
+end
+
+win:show()
+sys.sleep(1000)
+picture:hide()
+await win:showasync()
             </code></div>
             </div>
 	      </div>

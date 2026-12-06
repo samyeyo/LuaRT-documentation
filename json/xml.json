@@ -1,5 +1,6 @@
 {
   "__name": "xml",
+  "__type": "module",
   "__description": "The xml module allows for parsing and generating XML data using Node objects.",
   "__tinydesc": "Parse and generate XML data with hierarchical Node objects",
   "__filename": "index.html",
@@ -31,9 +32,11 @@
   "error": {
     "__name": "error",
     "__kind": "property",
+    "__access": "readonly",
     "__tinydesc": "Contains the last error message from XML operations",
     "__description": "A read-only <code>string</code> property containing the last error message from XML operation, or <code>nil</code> if no error occured.",
     "__results": "<span style=\"color:#EA6AC3\">string</span> nil",
+    "__example": "--! luart-extensions\nimport xml\n\n-- try to parse invalid XML content\nlocal root = xml.decode(\"<root><unclosed></root>\")\nif not root then\n    print(xml.error)\nend",
     "__filename": "error.html"
   },
   "load": {
@@ -166,6 +169,7 @@
     "attributes": {
       "__name": "attributes",
       "__kind": "property",
+      "__access": "readonly",
       "__tinydesc": "Get/set attributes of the node",
       "__description": "A read-only <code>table</code> that allows dynamic access and modification of XML attributes using standard Lua table syntax.",
       "__results": "<span style=\"color:#B1D928\">table</span>",

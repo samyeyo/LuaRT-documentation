@@ -185,6 +185,7 @@
       "__description": "Closes the zip archive and reopens it using the specified mode and level compression.",
       "__kind": "method",
       "__tinydesc": "Close and reopen the Zip archive",
+      "__example": "--! luart-extensions\nimport compression\n\nlocal zip = compression.Zip(\"archive.zip\", \"write\")\nzip:write(\"readme.txt\")\n\n-- reopen the same archive in read mode\nzip:reopen(\"read\")\n\nprint(zip:read(\"readme.txt\"))",
       "__filename": "Zip-reopen.html"
     },
     "constructor": {
@@ -200,7 +201,7 @@
           "__name": "file"
         },
         {
-          "__description": "An optional string that indicate the open mode :<ul><li><span style=\"color:#EA6AC3\">\"read\"</span> : The zip archive is open for reading (the zip archive must exist). It's the default mode.</li><li><span style=\"color:#EA6AC3\">\"append\"</span> : The zip archive is open for appending (the zip archive must exist).</li><li><span style=\"color:#EA6AC3\">\"write\"</span> : The zip archive is open for writing (the zip archive is created and overwrites any previous existing archive).</li><li><span style=\"color:#EA6AC3\">\"delete\"</span> : The zip archive is open for deleting (<a href=\"Zip-delete\">Zip.delete()</a> can be used to delete entries).</li></ul>",
+          "__description": "An optional string that indicate the open mode :<ul><li><span style=\"color:#EA6AC3\">\"read\"</span> : The zip archive is open for reading (the zip archive must exist). It's the default mode.</li><li><span style=\"color:#EA6AC3\">\"append\"</span> : The zip archive is open for appending (the zip archive must exist).</li><li><span style=\"color:#EA6AC3\">\"write\"</span> : The zip archive is open for writing (the zip archive is created and overwrites any previous existing archive).</li><li><span style=\"color:#EA6AC3\">\"delete\"</span> : The zip archive is open for deleting (<a href=\"Zip-remove.html\">Zip:remove()</a> can be used to delete entries).</li></ul>",
           "__optional": true,
           "__color": "EA6AC3",
           "__name": "mode"
@@ -213,6 +214,7 @@
         }
       ],
       "__tinydesc": "Zip Object constructor",
+      "__example": "--! luart-extensions\nimport compression\n\n-- create a new ZIP archive\nlocal zip = compression.Zip(\"archive.zip\", \"write\")\n\n-- add a file to the archive\nzip:write(\"readme.txt\")\n\n-- close the archive\nzip:close()",
       "__filename": "Zip-constructor.html"
     },
     "iszip64": {
@@ -263,6 +265,7 @@
       "__description": "Closes the zip archive.<article class=\"message is-info\" style=\"margin-left: 15%; margin-right: 15%\"><div class=\"message-body\">Zip values that are garbage collected (for example when going out of scope) are automatically closed before destruction. In this case, it's not necessary to call the Zip:close() method.</div></article>",
       "__kind": "method",
       "__tinydesc": "Close Zip archive",
+      "__example": "--! luart-extensions\nimport compression\n\nlocal zip = compression.Zip(\"archive.zip\", \"write\")\nzip:write(\"readme.txt\")\n\n-- flush the archive content and close it\nzip:close()",
       "__filename": "Zip-close.html"
     },
     "Zip length operator": {

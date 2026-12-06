@@ -178,7 +178,18 @@
             <p><br>The Socket.failed property checks the Socket for errors after <a href="./select.html">net.select()</a> call.<br>Returns <strong style="color:#ae81ff">true</strong> if an error occured during last net.select() call, or <strong style="color:#ae81ff">false</strong> otherwise.</p>
             <p class="has-text-weight-medium is-size-6 mt-6 mb-0" style="color: #004080">Example</p>
             <div class="language-lua mr-6 ml-6"><code>
-{{example}}
+--! luart-extensions
+import net
+
+local socket = net.Socket("www.google.com", 80)
+if socket:connect() then
+    net.select({socket}, 5000000)
+
+    if socket.failed then
+        print("An error occured on the socket")
+    end
+    socket:close()
+end
             </code></div>
             </div>
 	      </div>

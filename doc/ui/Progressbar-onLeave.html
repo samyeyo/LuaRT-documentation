@@ -188,7 +188,19 @@
     <div class="content has-text-centered">
             <p class="has-text-weight-medium is-size-6 mt-5 mb-0" style="color: #004080">Example</p>
             <div class="language-lua mr-6 ml-6"><code>
-{{example}}
+--! luart-extensions
+import ui
+
+-- create a window
+local win = ui.Window("Progressbar:onLeave() sample", 320, 200)
+local pb = ui.Progressbar(win, 100, 90)
+
+-- set a onLeave() event
+function pb:onLeave()
+    print("cursor left the progressbar")
+end
+
+await win:showasync()
             </code></div>
             </div>
 	      </div>

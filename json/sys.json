@@ -16,6 +16,7 @@
     "__name": "idleThreshold",
     "__description": "Controls how frequently the scheduler pauses to release CPU resources, defaulting to <code>1</code>. A higher idleThreshold value reduces how often the scheduler pauses, prioritizing responsiveness for tasks at the cost of slightly higher CPU usage.<br>A lower value increases pausing frequency, reducing CPU usage but may introduce minor delays in task execution.",
     "__tinydesc": "Get/set the scheduler idle interval",
+    "__example": "-- display the current scheduler idle interval\nprint(sys.idleThreshold)\n\n-- make the scheduler pause less often\nsys.idleThreshold = 10",
     "__filename": "idleThreshold.html"
   },
   "clipboard": {
@@ -1204,6 +1205,7 @@
       "__description": "Ensures that all recently written data is saved to the file.",
       "__kind": "method",
       "__tinydesc": "Flush written data to the file",
+      "__example": "local file = sys.File(\"Hello.txt\")\nfile:open(\"write\")\nfile:write(\"Hello World\")\n\n-- ensure the data is written to the disk before closing\nfile:flush()\nfile:close()",
       "__filename": "File-flush.html"
     },
     "open": {
@@ -1262,6 +1264,7 @@
         }
       ],
       "__tinydesc": "File object constructor",
+      "__example": "local file = sys.File(\"Hello.txt\")\n\n-- open the file for writing\nfile:open(\"write\")\nfile:write(\"Hello World\")\nfile:close()",
       "__filename": "File-constructor.html"
     },
     "path": {

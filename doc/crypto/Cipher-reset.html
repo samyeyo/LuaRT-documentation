@@ -181,7 +181,17 @@
             This function returns no value.
             <p class="has-text-weight-medium is-size-6 mt-5 mb-0" style="color: #004080">Example</p>
             <div class="language-lua mr-6 ml-6"><code>
-{{example}}
+--! luart-extensions
+import crypto
+
+local cipher = crypto.Cipher("aes128", "its_a_secret_key")
+cipher:encrypt("first message")
+
+-- clear the internal buffers before working with new data
+cipher:reset()
+cipher:encrypt("second message")
+
+print(cipher.encrypted)
             </code></div>
             </div>
 	      </div>

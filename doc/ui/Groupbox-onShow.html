@@ -189,7 +189,23 @@
     <div class="content has-text-centered">
             <p class="has-text-weight-medium is-size-6 mt-5 mb-0" style="color: #004080">Example</p>
             <div class="language-lua mr-6 ml-6"><code>
-{{example}}
+--! luart-extensions
+import ui
+
+-- create a window
+local win = ui.Window("Groupbox:onShow() sample", 320, 200)
+local groupbox = ui.Groupbox(win, "Options", 60, 60)
+groupbox:hide()
+
+-- set a onShow() event
+function groupbox:onShow()
+    print("Groupbox is now shown")
+end
+
+win:show()
+sys.sleep(1000)
+groupbox:show()
+await win:showasync()
             </code></div>
             </div>
 	      </div>

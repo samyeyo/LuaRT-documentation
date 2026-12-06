@@ -188,7 +188,17 @@
     <div class="content has-text-centered">
             <p class="has-text-weight-medium is-size-6 mt-5 mb-0" style="color: #004080">Example</p>
             <div class="language-lua mr-6 ml-6"><code>
-{{example}}
+--! luart-extensions
+import net
+
+local socket = net.Socket("www.google.com", 80)
+if socket:connect() then
+    socket:send("GET / HTTP/1.1\r\nHost:www.google.com\r\n\r\n")
+    print(socket:recv())
+
+    -- stop using the connection immediately
+    socket:shutdown()
+end
             </code></div>
             </div>
 	      </div>

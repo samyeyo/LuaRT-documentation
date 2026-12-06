@@ -178,7 +178,17 @@
             <p><br><br>Sets/gets the "Request To Send" mode of the serial port, using the following possible values :<ul><li><code>"on"</code>: RTS signal is always active</li><li><code>"off"</code>: RTS signal stays inactive</li><li><code>"handshake"</code>: RTS signal is used for hardware handshaking</li><li><code>"toggle"</code>: RTS signal toggles between ready and not ready states</li></ul><article class="message is-info" style="margin-left: 15%; margin-right: 15%"><div class="message-body">If the current RTS state cannot be retrieved, this property returns <code>nil</code></article></p>
             <p class="has-text-weight-medium is-size-6 mt-6 mb-0" style="color: #004080">Example</p>
             <div class="language-lua mr-6 ml-6"><code>
-{{example}}
+--! luart-extensions
+import serial
+
+local COM1 = serial.Port("COM1")
+if COM1:open() then
+  COM1.rts = "on"
+  print("COM1 rts : "..tostring(COM1.rts))
+  COM1:close()
+else
+  print("Failed to open COM1 serial port")
+end
             </code></div>
             </div>
 	      </div>

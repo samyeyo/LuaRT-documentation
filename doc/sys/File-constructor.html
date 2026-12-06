@@ -184,7 +184,12 @@
             The constructor returns a new <span><a href="File.html"><i class="fas fas fa-file"></i> File</a></span> instance.
             <p class="has-text-weight-medium is-size-6 mt-5 mb-0" style="color: #004080">Example</p>
             <div class="language-lua mr-6 ml-6"><code>
-{{example}}
+local file = sys.File("Hello.txt")
+
+-- open the file for writing
+file:open("write")
+file:write("Hello World")
+file:close()
             </code></div>
             </div>
 	      </div>

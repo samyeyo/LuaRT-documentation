@@ -178,7 +178,17 @@
             <p><br><br>Sets/gets the parity mode of the serial port, using the following possible values :<ul><li><code>"none"</code>: No parity bit is used</li><li><code>"odd"</code>: parity bit is set to ensure an odd number of <code>1</code> in the data</li><li><code>"even"</code>: parity bit is set to ensure an even number of <code>1</code> in the data</li><li><code>"mark"</code>: parity bit is always set to <code>1</code></li><li><code>"space"</code>: parity bit is always set to <code>0</code></li></ul><article class="message is-info" style="margin-left: 15%; margin-right: 15%"><div class="message-body">If the current parity state cannot be retrieved, this property returns <code>nil</code></article></p>
             <p class="has-text-weight-medium is-size-6 mt-6 mb-0" style="color: #004080">Example</p>
             <div class="language-lua mr-6 ml-6"><code>
-{{example}}
+--! luart-extensions
+import serial
+
+local COM1 = serial.Port("COM1")
+if COM1:open() then
+  COM1.parity = "none"
+  print("COM1 parity : "..tostring(COM1.parity))
+  COM1:close()
+else
+  print("Failed to open COM1 serial port")
+end
             </code></div>
             </div>
 	      </div>

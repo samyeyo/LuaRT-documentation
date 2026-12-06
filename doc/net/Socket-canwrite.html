@@ -178,7 +178,19 @@
             <p><br>The Socket.canwrite property gets the writability of a Socket after a <a href="./select.html">net.select()</a> call.</p>
             <p class="has-text-weight-medium is-size-6 mt-6 mb-0" style="color: #004080">Example</p>
             <div class="language-lua mr-6 ml-6"><code>
-{{example}}
+--! luart-extensions
+import net
+
+local socket = net.Socket("www.google.com", 80)
+if socket:connect() then
+    -- wait up to 5 seconds for the socket state to change
+    net.select({socket}, 5000000)
+
+    if socket.canwrite then
+        print("Socket is ready for writing")
+    end
+    socket:close()
+end
             </code></div>
             </div>
 	      </div>

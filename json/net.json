@@ -501,6 +501,7 @@
             "__description": "<br>The Socket.canwrite property gets the writability of a Socket after a <a href=\"./select.html\">net.select()</a> call.",
             "__kind": "property",
             "__tinydesc": "Check if Socket is writable after a net.select() call",
+            "__example": "--! luart-extensions\nimport net\n\nlocal socket = net.Socket(\"www.google.com\", 80)\nif socket:connect() then\n    -- wait up to 5 seconds for the socket state to change\n    net.select({socket}, 5000000)\n\n    if socket.canwrite then\n        print(\"Socket is ready for writing\")\n    end\n    socket:close()\nend",
             "__filename": "Socket-canwrite.html"
         },
         "send": {
@@ -558,6 +559,7 @@
             "__description": "<br>The Socket.failed property checks the Socket for errors after <a href=\"./select.html\">net.select()</a> call.<br>Returns <strong style=\"color:#ae81ff\">true</strong> if an error occured during last net.select() call, or <strong style=\"color:#ae81ff\">false</strong> otherwise.",
             "__kind": "property",
             "__tinydesc": "Check if Socket is in error state after a net.select() call",
+            "__example": "--! luart-extensions\nimport net\n\nlocal socket = net.Socket(\"www.google.com\", 80)\nif socket:connect() then\n    net.select({socket}, 5000000)\n\n    if socket.failed then\n        print(\"An error occured on the socket\")\n    end\n    socket:close()\nend",
             "__filename": "Socket-failed.html"
         },
         "shutdown": {
@@ -568,6 +570,7 @@
             "__description": "Shuts down the Socket. Further sends or reveives are disallowed, and any pending data is discarded. Call this method if you want to stop using the connection immediately, because <a href=\"./Socket-close.html\">Socket:close()</a> can take some time to effectively close the connection.",
             "__kind": "method",
             "__tinydesc": "Shutdowns the socket connection",
+            "__example": "--! luart-extensions\nimport net\n\nlocal socket = net.Socket(\"www.google.com\", 80)\nif socket:connect() then\n    socket:send(\"GET / HTTP/1.1\\r\\nHost:www.google.com\\r\\n\\r\\n\")\n    print(socket:recv())\n\n    -- stop using the connection immediately\n    socket:shutdown()\nend",
             "__filename": "Socket-shutdown.html"
         },
         "constructor": {

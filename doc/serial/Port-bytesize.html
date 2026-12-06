@@ -178,7 +178,17 @@
             <p><br><br>Sets/gets the the number of data bits in each transmitted character.<br>Common values include 5, 6, 7, 8, or 9 bits, with 8-bit being the most widely used in modern applications.<article class="message is-info" style="margin-left: 15%; margin-right: 15%"><div class="message-body">If the current bytesize state cannot be retrieved, this property returns <code>nil</code></article></p>
             <p class="has-text-weight-medium is-size-6 mt-6 mb-0" style="color: #004080">Example</p>
             <div class="language-lua mr-6 ml-6"><code>
-{{example}}
+--! luart-extensions
+import serial
+
+local COM1 = serial.Port("COM1")
+if COM1:open() then
+  COM1.bytesize = 8
+  print("COM1 bytesize : "..tostring(COM1.bytesize))
+  COM1:close()
+else
+  print("Failed to open COM1 serial port")
+end
             </code></div>
             </div>
 	      </div>

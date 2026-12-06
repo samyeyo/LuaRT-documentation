@@ -7,6 +7,7 @@
       "__description": "<br><br>Sets/gets the \"Data Terminal Ready\" control signal of the serial port, using the following possible values :<ul><li><code>\"enabled\"</code>: DTR signal is always active</li><li><code>\"disabled\"</code>: DTR signal stays inactive</li><li><code>\"handshake\"</code>: DTR signal is used for hardware handshaking</li></ul><article class=\"message is-info\" style=\"margin-left: 15%; margin-right: 15%\"><div class=\"message-body\">If the current dtr state cannot be retrieved, this property returns <code>nil</code></article>",
       "__kind": "property",
       "__tinydesc": "Get/set serial port DTR mode",
+      "__example": "--! luart-extensions\nimport serial\n\nlocal COM1 = serial.Port(\"COM1\")\nif COM1:open() then\n  COM1.dtr = \"enabled\"\n  print(\"COM1 dtr : \"..tostring(COM1.dtr))\n  COM1:close()\nelse\n  print(\"Failed to open COM1 serial port\")\nend",
       "__filename": "Port-dtr.html"
     },
     "__name": "Port",
@@ -17,6 +18,7 @@
       "__description": "<br><br>Sets/gets the current serial port data transmission speed, as a <code>number</code>. It represents the number of symbol changes per second in a communication channel.<br>Common baud rates include <code>9600</code>, <code>19200</code>, <code>38400</code>, <code>57600</code>, and <code>115200</code><article class=\"message is-info\" style=\"margin-left: 15%; margin-right: 15%\"><div class=\"message-body\">If the current baudrate state cannot be retrieved, this property returns <code>nil</code></article>",
       "__kind": "property",
       "__tinydesc": "Get/set serial port baudrate",
+      "__example": "--! luart-extensions\nimport serial\n\nlocal COM1 = serial.Port(\"COM1\")\nif COM1:open() then\n  COM1.baudrate = 115200\n  print(\"COM1 baudrate : \"..tostring(COM1.baudrate))\n  COM1:close()\nelse\n  print(\"Failed to open COM1 serial port\")\nend",
       "__filename": "Port-baudrate.html"
     },
     "open": {
@@ -44,6 +46,7 @@
       "__description": "<br><br>Checks if the serial port is open, returning <code>true</code> or <code>false</code> otherwise.",
       "__kind": "property",
       "__tinydesc": "Checks if the serial port is open",
+      "__example": "--! luart-extensions\nimport serial\n\nlocal COM1 = serial.Port(\"COM1\")\nif COM1:open() then\n  print(\"COM1 is open : \"..tostring(COM1.isopen))\n  COM1:close()\nelse\n  print(\"Failed to open COM1 serial port\")\nend",
       "__filename": "Port-isopen.html"
     },
     "bytesize": {
@@ -53,6 +56,7 @@
       "__description": "<br><br>Sets/gets the the number of data bits in each transmitted character.<br>Common values include 5, 6, 7, 8, or 9 bits, with 8-bit being the most widely used in modern applications.<article class=\"message is-info\" style=\"margin-left: 15%; margin-right: 15%\"><div class=\"message-body\">If the current bytesize state cannot be retrieved, this property returns <code>nil</code></article>",
       "__kind": "property",
       "__tinydesc": "Get/set serial port bytesize",
+      "__example": "--! luart-extensions\nimport serial\n\nlocal COM1 = serial.Port(\"COM1\")\nif COM1:open() then\n  COM1.bytesize = 8\n  print(\"COM1 bytesize : \"..tostring(COM1.bytesize))\n  COM1:close()\nelse\n  print(\"Failed to open COM1 serial port\")\nend",
       "__filename": "Port-bytesize.html"
     },
     "__kind": "object",
@@ -88,6 +92,7 @@
       "__description": "<br><br>Sets/gets the \"Request To Send\" mode of the serial port, using the following possible values :<ul><li><code>\"on\"</code>: RTS signal is always active</li><li><code>\"off\"</code>: RTS signal stays inactive</li><li><code>\"handshake\"</code>: RTS signal is used for hardware handshaking</li><li><code>\"toggle\"</code>: RTS signal toggles between ready and not ready states</li></ul><article class=\"message is-info\" style=\"margin-left: 15%; margin-right: 15%\"><div class=\"message-body\">If the current RTS state cannot be retrieved, this property returns <code>nil</code></article>",
       "__kind": "property",
       "__tinydesc": "Get/set serial port RTS mode",
+      "__example": "--! luart-extensions\nimport serial\n\nlocal COM1 = serial.Port(\"COM1\")\nif COM1:open() then\n  COM1.rts = \"on\"\n  print(\"COM1 rts : \"..tostring(COM1.rts))\n  COM1:close()\nelse\n  print(\"Failed to open COM1 serial port\")\nend",
       "__filename": "Port-rts.html"
     },
     "__filename": "Port.html",
@@ -123,6 +128,7 @@
       "__description": "<br><br>Sets/gets the stop bits mode of the serial port. <br>Stop bits in serial communication indicate the end of a data packet. They help synchronize the sender and receiver, ensuring proper data transmission. The following values are supported:<ul><li><code>\"one\"</code>: 1 stop bit, used in most serial communications</li><li><code>\"one5\"</code>: 1.5 stop bits, rarely used, mainly in older systems</li><li><code>\"two\"</code>: 2 stop bits, provides extra timing buffer (useful for slower devices)</li></ul><article class=\"message is-info\" style=\"margin-left: 15%; margin-right: 15%\"><div class=\"message-body\">If the current stopbits state cannot be retrieved, this property returns <code>nil</code></article>",
       "__kind": "property",
       "__tinydesc": "Get/set serial port stop bits",
+      "__example": "--! luart-extensions\nimport serial\n\nlocal COM1 = serial.Port(\"COM1\")\nif COM1:open() then\n  COM1.stopbits = \"one\"\n  print(\"COM1 stopbits : \"..tostring(COM1.stopbits))\n  COM1:close()\nelse\n  print(\"Failed to open COM1 serial port\")\nend",
       "__filename": "Port-stopbits.html"
     },
     "parity": {
@@ -132,6 +138,7 @@
       "__description": "<br><br>Sets/gets the parity mode of the serial port, using the following possible values :<ul><li><code>\"none\"</code>: No parity bit is used</li><li><code>\"odd\"</code>: parity bit is set to ensure an odd number of <code>1</code> in the data</li><li><code>\"even\"</code>: parity bit is set to ensure an even number of <code>1</code> in the data</li><li><code>\"mark\"</code>: parity bit is always set to <code>1</code></li><li><code>\"space\"</code>: parity bit is always set to <code>0</code></li></ul><article class=\"message is-info\" style=\"margin-left: 15%; margin-right: 15%\"><div class=\"message-body\">If the current parity state cannot be retrieved, this property returns <code>nil</code></article>",
       "__kind": "property",
       "__tinydesc": "Get/set serial port parity mode",
+      "__example": "--! luart-extensions\nimport serial\n\nlocal COM1 = serial.Port(\"COM1\")\nif COM1:open() then\n  COM1.parity = \"none\"\n  print(\"COM1 parity : \"..tostring(COM1.parity))\n  COM1:close()\nelse\n  print(\"Failed to open COM1 serial port\")\nend",
       "__filename": "Port-parity.html"
     },
     "constructor": {

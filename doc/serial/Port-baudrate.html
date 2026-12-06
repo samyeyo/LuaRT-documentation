@@ -178,7 +178,17 @@
             <p><br><br>Sets/gets the current serial port data transmission speed, as a <code>number</code>. It represents the number of symbol changes per second in a communication channel.<br>Common baud rates include <code>9600</code>, <code>19200</code>, <code>38400</code>, <code>57600</code>, and <code>115200</code><article class="message is-info" style="margin-left: 15%; margin-right: 15%"><div class="message-body">If the current baudrate state cannot be retrieved, this property returns <code>nil</code></article></p>
             <p class="has-text-weight-medium is-size-6 mt-6 mb-0" style="color: #004080">Example</p>
             <div class="language-lua mr-6 ml-6"><code>
-{{example}}
+--! luart-extensions
+import serial
+
+local COM1 = serial.Port("COM1")
+if COM1:open() then
+  COM1.baudrate = 115200
+  print("COM1 baudrate : "..tostring(COM1.baudrate))
+  COM1:close()
+else
+  print("Failed to open COM1 serial port")
+end
             </code></div>
             </div>
 	      </div>

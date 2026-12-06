@@ -186,7 +186,19 @@
             The event returns no value.
             <p class="has-text-weight-medium is-size-6 mt-5 mb-0" style="color: #004080">Example</p>
             <div class="language-lua mr-6 ml-6"><code>
-{{example}}
+--! luart-extensions
+import ui
+
+-- create a window
+local win = ui.Window("Tree:onClick() sample", 320, 200)
+local tree = ui.Tree(win, {"Item 1", "Item 2"}, 90, 60)
+
+-- set a onClick() event
+function tree:onClick(x, y)
+    print("clicked at "..x..", "..y)
+end
+
+await win:showasync()
             </code></div>
             </div>
 	      </div>

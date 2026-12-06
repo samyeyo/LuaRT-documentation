@@ -189,7 +189,23 @@
     <div class="content has-text-centered">
             <p class="has-text-weight-medium is-size-6 mt-5 mb-0" style="color: #004080">Example</p>
             <div class="language-lua mr-6 ml-6"><code>
-{{example}}
+--! luart-extensions
+import ui
+
+-- create a window
+local win = ui.Window("Progressbar:onShow() sample", 320, 200)
+local pb = ui.Progressbar(win, 100, 90)
+pb:hide()
+
+-- set a onShow() event
+function pb:onShow()
+    print("Progressbar is now shown")
+end
+
+win:show()
+sys.sleep(1000)
+pb:show()
+await win:showasync()
             </code></div>
             </div>
 	      </div>

@@ -378,6 +378,7 @@
         "__name": "value"
       }
     ],
+    "__tinydesc": "Create a C Value of type `int`",
     "__filename": "int.html"
   },
   "Struct": {
@@ -472,6 +473,7 @@
         "__name": "value"
       }
     ],
+    "__tinydesc": "Create a C Value of type `bool`",
     "__filename": "bool.html"
   },
   "longlong": {

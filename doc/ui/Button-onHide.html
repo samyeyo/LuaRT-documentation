@@ -189,7 +189,22 @@
     <div class="content has-text-centered">
             <p class="has-text-weight-medium is-size-6 mt-5 mb-0" style="color: #004080">Example</p>
             <div class="language-lua mr-6 ml-6"><code>
-{{example}}
+--! luart-extensions
+import ui
+
+-- create a window
+local win = ui.Window("Button:onHide() sample", 320, 200)
+local button = ui.Button(win, "Click me !", 100, 75)
+
+-- set a onHide() event
+function button:onHide()
+    print("Button is now hidden")
+end
+
+win:show()
+sys.sleep(1000)
+button:hide()
+await win:showasync()
             </code></div>
             </div>
 	      </div>

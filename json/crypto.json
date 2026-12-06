@@ -105,6 +105,7 @@
       "__description": "Empty and reset the Cipher internal encryption and decryption buffers, to work with new data.",
       "__kind": "method",
       "__tinydesc": "Clear internal encryption/decryption buffers.",
+      "__example": "--! luart-extensions\nimport crypto\n\nlocal cipher = crypto.Cipher(\"aes128\", \"its_a_secret_key\")\ncipher:encrypt(\"first message\")\n\n-- clear the internal buffers before working with new data\ncipher:reset()\ncipher:encrypt(\"second message\")\n\nprint(cipher.encrypted)",
       "__filename": "Cipher-reset.html"
     },
     "algorithm": {

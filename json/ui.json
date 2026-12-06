@@ -98,7 +98,7 @@
     "onDropItem": {
       "__returns": "The event returns no value.",
       "__name": "onDropItem",
-      "__example": "--! luart-extensions\nimport ui\n\n-- create a window\nlocal win = ui.Window(\"Tree:onDropItem() sample\", 640, 480)\nlocal tree = ui.Tree(win, {\"Item 1\", \"Item 2\", \"Item 3\"})\ntree:center()\n\n-- set a onDropItem() event\nfunction tree:onDropItem(item, to)\n    ui.info(\"Item: \"..item.text..\"\\ndropped at  index: \"..tostring(to), \"item dropped on the Tree\")\nend\n\nawait win:showasync()",
+      "__example": "--! luart-extensions\nimport ui\n\n-- create a window\nlocal win = ui.Window(\"Tree:onDropItem() sample\", 640, 480)\nlocal tree = ui.Tree(win, {\"Item 1\", \"Item 2\", \"Item 3\"})\ntree.allowdrop = true\ntree:center()\n\n-- set a onDropItem() event\nfunction tree:onDropItem(item, to)\n    ui.info(\"Item: \"..item.text..\"\\ndropped at  index: \"..tostring(to), \"item dropped on the Tree\")\nend\n\nawait win:showasync()",
       "__results": "",
       "__kind": "event",
       "__params": [
@@ -146,7 +146,7 @@
     },
     "items": {
       "__results": "<span style=\"color: #B1D928\">table</span>",
-      "__access": "read/write</span><span class=\"tag is-rounded is-small is-warning\" style=\"vertical-align: middle\" style=\"background:#F12D53\"> iterable",
+      "__access": "read/write",
       "__kind": "property",
       "__name": "items",
       "__description": "<br>Provides access to the list of Tree items.<br>",
@@ -442,6 +442,7 @@
       "__description": "<br>This event is fired when the user has clicked on the Tree.",
       "__kind": "event",
       "__tinydesc": "Event occurs when the user clicks on the Tree",
+      "__example": "--! luart-extensions\nimport ui\n\n-- create a window\nlocal win = ui.Window(\"Tree:onClick() sample\", 320, 200)\nlocal tree = ui.Tree(win, {\"Item 1\", \"Item 2\"}, 90, 60)\n\n-- set a onClick() event\nfunction tree:onClick(x, y)\n    print(\"clicked at \"..x..\", \"..y)\nend\n\nawait win:showasync()",
       "__filename": "Tree-onClick.html"
     },
     "onHide": {
@@ -1173,6 +1174,7 @@
       "__tinydesc": "Event fired when the Window is shown",
       "__name": "onShow",
       "__kind": "event",
+      "__example": "--! luart-extensions\nimport ui\n\n-- create a window\nlocal win = ui.Window(\"Window:onShow() sample\", 320, 200)\n\n-- set a onShow() event\nfunction win:onShow()\n    print(\"Window is now shown\")\nend\n\nwin:hide()\nawait win:showasync()",
       "__filename": "Window-onShow.html"
     },
     "childs": {
@@ -1421,6 +1423,7 @@
       "__tinydesc": "Get the parent Window",
       "__name": "parent",
       "__kind": "property",
+      "__example": "--! luart-extensions\nimport ui\n\n-- create a parent window\nlocal parent = ui.Window(\"Parent window\", 400, 300)\n\n-- create a child window owned by the parent window\nlocal child = ui.Window(parent, \"Child window\", \"fixed\", 200, 100)\n\nprint(child.parent.title)\n\nawait parent:showasync()",
       "__filename": "Window-parent.html"
     },
     "center": {
@@ -2001,6 +2004,7 @@
       "__description": "<br>This event is fired when the Entry is shown (with a call to <a href=\"./Entry-show.html\">Entry:show()</a> or setting the <a href=\"./Entry-visible.html\">Entry.visible</a> property to <span style=\"color:#ae81ff\">true</span>).",
       "__kind": "event",
       "__tinydesc": "Event fired when the Entry is shown",
+      "__example": "--! luart-extensions\nimport ui\n\n-- create a window\nlocal win = ui.Window(\"Entry:onShow() sample\", 320, 200)\nlocal entry = ui.Entry(win, \"Some text\", 90, 80)\nentry:hide()\n\n-- set a onShow() event\nfunction entry:onShow()\n    print(\"Entry is now shown\")\nend\n\nwin:show()\nsys.sleep(1000)\nentry:show()\nawait win:showasync()",
       "__filename": "Entry-onShow.html"
     },
     "onMouseUp": {
@@ -2168,6 +2172,7 @@
       "__description": "<br>This event is fired when the Entry is hidden (with a call to <a href=\"./Entry-hide.html\">Entry:hide()</a> or setting the <a href=\"./Entry-visible.html\">Entry.visible</a> property to <span style=\"color:#ae81ff\">false</span>).",
       "__kind": "event",
       "__tinydesc": "Event fired when the Entry is hidden",
+      "__example": "--! luart-extensions\nimport ui\n\n-- create a window\nlocal win = ui.Window(\"Entry:onHide() sample\", 320, 200)\nlocal entry = ui.Entry(win, \"Some text\", 90, 80)\n\n-- set a onHide() event\nfunction entry:onHide()\n    print(\"Entry is now hidden\")\nend\n\nwin:show()\nsys.sleep(1000)\nentry:hide()\nawait win:showasync()",
       "__filename": "Entry-onHide.html"
     },
     "copy": {
@@ -2222,6 +2227,7 @@
       "__description": "<br>This event is fired when the user has clicked on the Entry.",
       "__kind": "event",
       "__tinydesc": "Event occurs when the user clicks on the Entry",
+      "__example": "--! luart-extensions\nimport ui\n\n-- create a window\nlocal win = ui.Window(\"Entry:onClick() sample\", 320, 200)\nlocal entry = ui.Entry(win, \"Some text\", 90, 80)\n\n-- set a onClick() event\nfunction entry:onClick(x, y)\n    print(\"clicked at \"..x..\", \"..y)\nend\n\nawait win:showasync()",
       "__filename": "Entry-onClick.html"
     },
     "autosize": {
@@ -2610,6 +2616,7 @@
       "__description": "<br>This event is fired when the Button is shown (with a call to <a href=\"./Button-show.html\">Button:show()</a> or setting the <a href=\"./Button-visible.html\">Button.visible</a> property to <span style=\"color:#ae81ff\">true</span>).",
       "__kind": "event",
       "__tinydesc": "Event fired when the Button is shown",
+      "__example": "--! luart-extensions\nimport ui\n\n-- create a window\nlocal win = ui.Window(\"Button:onShow() sample\", 320, 200)\nlocal button = ui.Button(win, \"Click me !\", 100, 75)\nbutton:hide()\n\n-- set a onShow() event\nfunction button:onShow()\n    print(\"Button is now shown\")\nend\n\nwin:show()\nsys.sleep(1000)\nbutton:show()\nawait win:showasync()",
       "__filename": "Button-onShow.html"
     },
     "onMouseUp": {
@@ -2745,6 +2752,7 @@
       "__description": "<br>This event is fired when the Button is hidden (with a call to <a href=\"./Button-hide.html\">Button:hide()</a> or setting the <a href=\"./Button-visible.html\">Button.visible</a> property to <span style=\"color:#ae81ff\">false</span>).",
       "__kind": "event",
       "__tinydesc": "Event fired when the Button is hidden",
+      "__example": "--! luart-extensions\nimport ui\n\n-- create a window\nlocal win = ui.Window(\"Button:onHide() sample\", 320, 200)\nlocal button = ui.Button(win, \"Click me !\", 100, 75)\n\n-- set a onHide() event\nfunction button:onHide()\n    print(\"Button is now hidden\")\nend\n\nwin:show()\nsys.sleep(1000)\nbutton:hide()\nawait win:showasync()",
       "__filename": "Button-onHide.html"
     },
     "fontsize": {
@@ -3068,6 +3076,7 @@
       "__description": "<br>This event is fired when the Label is shown (with a call to <a href=\"./Label-show.html\">Label:show()</a> or setting the <a href=\"./Label-visible.html\">Label.visible</a> property to <span style=\"color:#ae81ff\">true</span>).",
       "__kind": "event",
       "__tinydesc": "Event fired when the Label is shown",
+      "__example": "--! luart-extensions\nimport ui\n\n-- create a window\nlocal win = ui.Window(\"Label:onShow() sample\", 320, 200)\nlocal label = ui.Label(win, \"Some text\", 90, 80)\nlabel:hide()\n\n-- set a onShow() event\nfunction label:onShow()\n    print(\"Label is now shown\")\nend\n\nwin:show()\nsys.sleep(1000)\nlabel:show()\nawait win:showasync()",
       "__filename": "Label-onShow.html"
     },
     "onMouseUp": {
@@ -3204,6 +3213,7 @@
       "__description": "<br>This event is fired when the Label is hidden (with a call to <a href=\"./Label-hide.html\">Label:hide()</a> or setting the <a href=\"./Label-visible.html\">Label.visible</a> property to <span style=\"color:#ae81ff\">false</span>).",
       "__kind": "event",
       "__tinydesc": "Event fired when the Label is hidden",
+      "__example": "--! luart-extensions\nimport ui\n\n-- create a window\nlocal win = ui.Window(\"Label:onHide() sample\", 320, 200)\nlocal label = ui.Label(win, \"Some text\", 90, 80)\n\n-- set a onHide() event\nfunction label:onHide()\n    print(\"Label is now hidden\")\nend\n\nwin:show()\nsys.sleep(1000)\nlabel:hide()\nawait win:showasync()",
       "__filename": "Label-onHide.html"
     },
     "x": {
@@ -3734,6 +3744,7 @@
       "__description": "<br>This event is fired when the Picture is hidden (with a call to <a href=\"./Picture-hide.html\">Picture:hide()</a> or setting the <a href=\"./Picture-visible.html\">Picture.visible</a> property to <span style=\"color:#ae81ff\">false</span>).",
       "__kind": "event",
       "__tinydesc": "Event fired when the Picture is hidden",
+      "__example": "--! luart-extensions\nimport ui\n\n-- create a window\nlocal win = ui.Window(\"Picture:onHide() sample\", 320, 200)\nlocal picture = ui.Picture(win, \"examples/LuaRT.png\", 90, 40)\n\n-- set a onHide() event\nfunction picture:onHide()\n    print(\"Picture is now hidden\")\nend\n\nwin:show()\nsys.sleep(1000)\npicture:hide()\nawait win:showasync()",
       "__filename": "Picture-onHide.html"
     },
     "x": {
@@ -4239,7 +4250,7 @@
     },
     "lines": {
       "__results": "<span style=\"color: #B1D928\">table</span>",
-      "__access": "read/write</span> <span class=\"tag is-rounded is-small has-background-danger-light\" style=\"vertical-align: middle\" >iterable",
+      "__access": "read/write",
       "__kind": "property",
       "__name": "lines",
       "__description": "<br>Returns a proxy table to get/set the lines of text in the Edit.<br>You can use this proxy table this way :<ul><li><span class=\"has-text-weight-light\" style=\"font-size: 1.1em; color: #004080\">Edit.lines[<span style=\"color: #ae81ff\">line_number</span>]</span> : gets or sets the line at index line_number. The line index start from 1 and grows until the last line of text.</li><li><span class=\"has-text-weight-light\" style=\"font-size: 1.1em; color: #004080\">#Edit.lines</span> : gets the line count of the Edit.</li><li>You can use <span class=\"has-text-weight-light\" style=\"font-size: 1.1em; color: #004080\">each(Edit.lines)</span> or <span class=\"has-text-weight-light\" style=\"font-size: 1.1em; color: #004080\">ipairs(Edit.lines)</span> to iterate through each line of the Edit text.</li></ul><article class=\"message is-warning\" style=\"margin-right:15%; margin-left:15%\"><div class=\"message-body\">Edit.lines is a proxy table and should not be used for anything other than setting/getting lines.</div></article>",
@@ -4446,6 +4457,7 @@
       "__description": "<br>This event is fired when the Edit is shown (with a call to <a href=\"./Edit-show.html\">Edit:show()</a> or setting the <a href=\"./Edit-visible.html\">Edit.visible</a> property to <span style=\"color:#ae81ff\">true</span>).",
       "__kind": "event",
       "__tinydesc": "Event fired when the Edit is shown",
+      "__example": "--! luart-extensions\nimport ui\n\n-- create a window\nlocal win = ui.Window(\"Edit:onShow() sample\", 320, 200)\nlocal edit = ui.Edit(win, \"Some text\", 60, 80)\nedit:hide()\n\n-- set a onShow() event\nfunction edit:onShow()\n    print(\"Edit is now shown\")\nend\n\nwin:show()\nsys.sleep(1000)\nedit:show()\nawait win:showasync()",
       "__filename": "Edit-onShow.html"
     },
     "onMouseUp": {
@@ -4601,6 +4613,7 @@
       "__description": "<br>This event is fired when the user has clicked on the Edit.",
       "__kind": "event",
       "__tinydesc": "Event occurs when the user clicks on the Edit",
+      "__example": "--! luart-extensions\nimport ui\n\n-- create a window\nlocal win = ui.Window(\"Edit:onClick() sample\", 320, 200)\nlocal edit = ui.Edit(win, \"Some text\", 60, 80)\n\n-- set a onClick() event\nfunction edit:onClick(x, y)\n    print(\"clicked at \"..x..\", \"..y)\nend\n\nawait win:showasync()",
       "__filename": "Edit-onClick.html"
     },
     "textlength": {
@@ -4621,6 +4634,7 @@
       "__description": "<br>This event is fired when the Edit is hidden (with a call to <a href=\"./Edit-hide.html\">Edit:hide()</a> or setting the <a href=\"./Edit-visible.html\">Edit.visible</a> property to <span style=\"color:#ae81ff\">false</span>).",
       "__kind": "event",
       "__tinydesc": "Event fired when the Edit is hidden",
+      "__example": "--! luart-extensions\nimport ui\n\n-- create a window\nlocal win = ui.Window(\"Edit:onHide() sample\", 320, 200)\nlocal edit = ui.Edit(win, \"Some text\", 60, 80)\n\n-- set a onHide() event\nfunction edit:onHide()\n    print(\"Edit is now hidden\")\nend\n\nwin:show()\nsys.sleep(1000)\nedit:hide()\nawait win:showasync()",
       "__filename": "Edit-onHide.html"
     },
     "line": {
@@ -4953,6 +4967,7 @@
       "__description": "<br>This event is fired when the Combobox is shown (with a call to <a href=\"./Combobox-show.html\">Combobox:show()</a> or setting the <a href=\"./Combobox-visible.html\">Combobox.visible</a> property to <span style=\"color:#ae81ff\">true</span>).",
       "__kind": "event",
       "__tinydesc": "Event fired when the Combobox is shown",
+      "__example": "--! luart-extensions\nimport ui\n\n-- create a window\nlocal win = ui.Window(\"Combobox:onShow() sample\", 320, 200)\nlocal combobox = ui.Combobox(win, {\"Item 1\", \"Item 2\", \"Item 3\"}, 80, 80)\ncombobox:hide()\n\n-- set a onShow() event\nfunction combobox:onShow()\n    print(\"Combobox is now shown\")\nend\n\nwin:show()\nsys.sleep(1000)\ncombobox:show()\nawait win:showasync()",
       "__filename": "Combobox-onShow.html"
     },
     "center": {
@@ -5017,6 +5032,7 @@
       "__description": "<br>This event is fired when the user has clicked on the Combobox.",
       "__kind": "event",
       "__tinydesc": "Event occurs when the user clicks on the Combobox",
+      "__example": "--! luart-extensions\nimport ui\n\n-- create a window\nlocal win = ui.Window(\"Combobox:onClick() sample\", 320, 200)\nlocal combobox = ui.Combobox(win, {\"Item 1\", \"Item 2\", \"Item 3\"}, 80, 80)\n\n-- set a onClick() event\nfunction combobox:onClick()\n    print(\"Combobox clicked\")\nend\n\nawait win:showasync()",
       "__filename": "Combobox-onClick.html"
     },
     "onHide": {
@@ -5027,6 +5043,7 @@
       "__description": "<br>This event is fired when the Combobox is hidden (with a call to <a href=\"./Combobox-hide.html\">Combobox:hide()</a> or setting the <a href=\"./Combobox-visible.html\">Combobox.visible</a> property to <span style=\"color:#ae81ff\">false</span>).",
       "__kind": "event",
       "__tinydesc": "Event fired when the Combobox is hidden",
+      "__example": "--! luart-extensions\nimport ui\n\n-- create a window\nlocal win = ui.Window(\"Combobox:onHide() sample\", 320, 200)\nlocal combobox = ui.Combobox(win, {\"Item 1\", \"Item 2\", \"Item 3\"}, 80, 80)\n\n-- set a onHide() event\nfunction combobox:onHide()\n    print(\"Combobox is now hidden\")\nend\n\nwin:show()\nsys.sleep(1000)\ncombobox:hide()\nawait win:showasync()",
       "__filename": "Combobox-onHide.html"
     },
     "fontsize": {
@@ -6244,6 +6261,7 @@
       "__description": "<br>This event is fired when the Radiobutton is shown (with a call to <a href=\"./Radiobutton-show.html\">Radiobutton:show()</a> or setting the <a href=\"./Radiobutton-visible.html\">Radiobutton.visible</a> property to <span style=\"color:#ae81ff\">true</span>).",
       "__kind": "event",
       "__tinydesc": "Event fired when the Radiobutton is shown",
+      "__example": "--! luart-extensions\nimport ui\n\n-- create a window\nlocal win = ui.Window(\"Radiobutton:onShow() sample\", 320, 200)\nlocal radiobutton = ui.Radiobutton(win, \"Option\", 90, 80)\nradiobutton:hide()\n\n-- set a onShow() event\nfunction radiobutton:onShow()\n    print(\"Radiobutton is now shown\")\nend\n\nwin:show()\nsys.sleep(1000)\nradiobutton:show()\nawait win:showasync()",
       "__filename": "Radiobutton-onShow.html"
     },
     "onMouseUp": {
@@ -6370,6 +6388,7 @@
       "__description": "<br>This event is fired when the Radiobutton is hidden (with a call to <a href=\"./Radiobutton-hide.html\">Radiobutton:hide()</a> or setting the <a href=\"./Radiobutton-visible.html\">Radiobutton.visible</a> property to <span style=\"color:#ae81ff\">false</span>).",
       "__kind": "event",
       "__tinydesc": "Event fired when the Radiobutton is hidden",
+      "__example": "--! luart-extensions\nimport ui\n\n-- create a window\nlocal win = ui.Window(\"Radiobutton:onHide() sample\", 320, 200)\nlocal radiobutton = ui.Radiobutton(win, \"Option\", 90, 80)\n\n-- set a onHide() event\nfunction radiobutton:onHide()\n    print(\"Radiobutton is now hidden\")\nend\n\nwin:show()\nsys.sleep(1000)\nradiobutton:hide()\nawait win:showasync()",
       "__filename": "Radiobutton-onHide.html"
     },
     "x": {
@@ -6822,6 +6841,7 @@
       "__description": "<br>This event is fired when the Progressbar is shown (with a call to <a href=\"./Progressbar-show.html\">Progressbar:show()</a> or setting the <a href=\"./Progressbar-visible.html\">Progressbar.visible</a> property to <span style=\"color:#ae81ff\">true</span>).",
       "__kind": "event",
       "__tinydesc": "Event fired when the Progressbar is shown",
+      "__example": "--! luart-extensions\nimport ui\n\n-- create a window\nlocal win = ui.Window(\"Progressbar:onShow() sample\", 320, 200)\nlocal pb = ui.Progressbar(win, 100, 90)\npb:hide()\n\n-- set a onShow() event\nfunction pb:onShow()\n    print(\"Progressbar is now shown\")\nend\n\nwin:show()\nsys.sleep(1000)\npb:show()\nawait win:showasync()",
       "__filename": "Progressbar-onShow.html"
     },
     "advance": {
@@ -6955,6 +6975,7 @@
       "__description": "<br>This event is fired when the Progressbar is hidden (with a call to <a href=\"./Progressbar-hide.html\">Progressbar:hide()</a> or setting the <a href=\"./Progressbar-visible.html\">Progressbar.visible</a> property to <span style=\"color:#ae81ff\">false</span>).",
       "__kind": "event",
       "__tinydesc": "Event fired when the Progressbar is hidden",
+      "__example": "--! luart-extensions\nimport ui\n\n-- create a window\nlocal win = ui.Window(\"Progressbar:onHide() sample\", 320, 200)\nlocal pb = ui.Progressbar(win, 100, 90)\n\n-- set a onHide() event\nfunction pb:onHide()\n    print(\"Progressbar is now hidden\")\nend\n\nwin:show()\nsys.sleep(1000)\npb:hide()\nawait win:showasync()",
       "__filename": "Progressbar-onHide.html"
     },
     "x": {
@@ -7086,6 +7107,7 @@
       "__description": "<br>This event is fired when the mouse cursor leaves the Progressbar.",
       "__kind": "event",
       "__tinydesc": "Event fired when the mouse cursor leaves the Progressbar",
+      "__example": "--! luart-extensions\nimport ui\n\n-- create a window\nlocal win = ui.Window(\"Progressbar:onLeave() sample\", 320, 200)\nlocal pb = ui.Progressbar(win, 100, 90)\n\n-- set a onLeave() event\nfunction pb:onLeave()\n    print(\"cursor left the progressbar\")\nend\n\nawait win:showasync()",
       "__filename": "Progressbar-onLeave.html"
     },
     "__description": "The Progressbar widget provides visual feedback for task completion",
@@ -7290,7 +7312,7 @@
     "onDropItem": {
       "__returns": "The event returns no value.",
       "__name": "onDropItem",
-      "__example": "--! luart-extensions\nimport ui\n\n-- create a window\nlocal win = ui.Window(\"List:onDropItem() sample\", 640, 480)\nlocal list = ui.List(win, {\"Item 1\", \"Item 2\", \"Item 3\"})\nlist:center()\n\n-- set a onDropItem() event\nfunction list:onDropItem(item, to)\n    ui.info(\"Item: \"..item.text..\"\\nat index: \"..tostring(to), \"Item dropped on List\")\nend\n\nawait win:showasync()",
+      "__example": "--! luart-extensions\nimport ui\n\n-- create a window\nlocal win = ui.Window(\"List:onDropItem() sample\", 640, 480)\nlocal list = ui.List(win, {\"Item 1\", \"Item 2\", \"Item 3\"})\nlist.allowdrop = true\nlist:center()\n\n-- set a onDropItem() event\nfunction list:onDropItem(item, to)\n    ui.info(\"Item: \"..item.text..\"\\nat index: \"..tostring(to), \"Item dropped on List\")\nend\n\nawait win:showasync()",
       "__results": "",
       "__kind": "event",
       "__params": [
@@ -7408,6 +7430,7 @@
       "__description": "<br>This event is fired when the List is shown (with a call to <a href=\"./List-show.html\">List:show()</a> or setting the <a href=\"./List-visible.html\">List.visible</a> property to <span style=\"color:#ae81ff\">true</span>).",
       "__kind": "event",
       "__tinydesc": "Event fired when the List is shown",
+      "__example": "--! luart-extensions\nimport ui\n\n-- create a window\nlocal win = ui.Window(\"List:onShow() sample\", 320, 200)\nlocal list = ui.List(win, {\"Item 1\", \"Item 2\", \"Item 3\"}, 90, 60)\nlist:hide()\n\n-- set a onShow() event\nfunction list:onShow()\n    print(\"List is now shown\")\nend\n\nwin:show()\nsys.sleep(1000)\nlist:show()\nawait win:showasync()",
       "__filename": "List-onShow.html"
     },
     "__results": "",
@@ -7612,6 +7635,7 @@
       "__description": "<br>This event is fired when the user has clicked on the List.",
       "__kind": "event",
       "__tinydesc": "Event occurs when the user clicks on the List",
+      "__example": "--! luart-extensions\nimport ui\n\n-- create a window\nlocal win = ui.Window(\"List:onClick() sample\", 320, 200)\nlocal list = ui.List(win, {\"Item 1\", \"Item 2\", \"Item 3\"}, 90, 60)\n\n-- set a onClick() event\nfunction list:onClick()\n    print(\"List clicked\")\nend\n\nawait win:showasync()",
       "__filename": "List-onClick.html"
     },
     "onHide": {
@@ -7622,6 +7646,7 @@
       "__description": "<br>This event is fired when the List is hidden (with a call to <a href=\"./List-hide.html\">List:hide()</a> or setting the <a href=\"./List-visible.html\">List.visible</a> property to <span style=\"color:#ae81ff\">false</span>).",
       "__kind": "event",
       "__tinydesc": "Event fired when the List is hidden",
+      "__example": "--! luart-extensions\nimport ui\n\n-- create a window\nlocal win = ui.Window(\"List:onHide() sample\", 320, 200)\nlocal list = ui.List(win, {\"Item 1\", \"Item 2\", \"Item 3\"}, 90, 60)\n\n-- set a onHide() event\nfunction list:onHide()\n    print(\"List is now hidden\")\nend\n\nwin:show()\nsys.sleep(1000)\nlist:hide()\nawait win:showasync()",
       "__filename": "List-onHide.html"
     },
     "fontsize": {
@@ -8068,6 +8093,7 @@
       "__description": "<br>This event is fired when the Checkbox is shown (with a call to <a href=\"./Checkbox-show.html\">Checkbox:show()</a> or setting the <a href=\"./Checkbox-visible.html\">Checkbox.visible</a> property to <span style=\"color:#ae81ff\">true</span>).",
       "__kind": "event",
       "__tinydesc": "Event fired when the Checkbox is shown",
+      "__example": "--! luart-extensions\nimport ui\n\n-- create a window\nlocal win = ui.Window(\"Checkbox:onShow() sample\", 320, 200)\nlocal checkbox = ui.Checkbox(win, \"Enable option\", 90, 80)\ncheckbox:hide()\n\n-- set a onShow() event\nfunction checkbox:onShow()\n    print(\"Checkbox is now shown\")\nend\n\nwin:show()\nsys.sleep(1000)\ncheckbox:show()\nawait win:showasync()",
       "__filename": "Checkbox-onShow.html"
     },
     "onMouseUp": {
@@ -8194,6 +8220,7 @@
       "__description": "<br>This event is fired when the Checkbox is hidden (with a call to <a href=\"./Checkbox-hide.html\">Checkbox:hide()</a> or setting the <a href=\"./Checkbox-visible.html\">Checkbox.visible</a> property to <span style=\"color:#ae81ff\">false</span>).",
       "__kind": "event",
       "__tinydesc": "Event fired when the Checkbox is hidden",
+      "__example": "--! luart-extensions\nimport ui\n\n-- create a window\nlocal win = ui.Window(\"Checkbox:onHide() sample\", 320, 200)\nlocal checkbox = ui.Checkbox(win, \"Enable option\", 90, 80)\n\n-- set a onHide() event\nfunction checkbox:onHide()\n    print(\"Checkbox is now hidden\")\nend\n\nwin:show()\nsys.sleep(1000)\ncheckbox:hide()\nawait win:showasync()",
       "__filename": "Checkbox-onHide.html"
     },
     "x": {
@@ -8518,6 +8545,7 @@
       "__description": "<br>This event is fired when the Calendar is shown (with a call to <a href=\"./Calendar-show.html\">Calendar:show()</a> or setting the <a href=\"./Calendar-visible.html\">Calendar.visible</a> property to <span style=\"color:#ae81ff\">true</span>).",
       "__kind": "event",
       "__tinydesc": "Event fired when the Calendar is shown",
+      "__example": "--! luart-extensions\nimport ui\n\n-- create a window\nlocal win = ui.Window(\"Calendar:onShow() sample\", 320, 200)\nlocal calendar = ui.Calendar(win, 90, 40)\ncalendar:hide()\n\n-- set a onShow() event\nfunction calendar:onShow()\n    print(\"Calendar is now shown\")\nend\n\nwin:show()\nsys.sleep(1000)\ncalendar:show()\nawait win:showasync()",
       "__filename": "Calendar-onShow.html"
     },
     "onMouseUp": {
@@ -8612,6 +8640,7 @@
       "__description": "<br>This event is fired when the Calendar is hidden (with a call to <a href=\"./Calendar-hide.html\">Calendar:hide()</a> or setting the <a href=\"./Calendar-visible.html\">Calendar.visible</a> property to <span style=\"color:#ae81ff\">false</span>).",
       "__kind": "event",
       "__tinydesc": "Event fired when the Calendar is hidden",
+      "__example": "--! luart-extensions\nimport ui\n\n-- create a window\nlocal win = ui.Window(\"Calendar:onHide() sample\", 320, 200)\nlocal calendar = ui.Calendar(win, 90, 40)\n\n-- set a onHide() event\nfunction calendar:onHide()\n    print(\"Calendar is now hidden\")\nend\n\nwin:show()\nsys.sleep(1000)\ncalendar:hide()\nawait win:showasync()",
       "__filename": "Calendar-onHide.html"
     },
     "onMouseDown": {
@@ -8692,6 +8721,7 @@
       "__description": "<br>This event is fired when the user has clicked on the Calendar.",
       "__kind": "event",
       "__tinydesc": "Event occurs when the user clicks on the Calendar",
+      "__example": "--! luart-extensions\nimport ui\n\n-- create a window\nlocal win = ui.Window(\"Calendar:onClick() sample\", 320, 200)\nlocal calendar = ui.Calendar(win, 90, 40)\n\n-- set a onClick() event\nfunction calendar:onClick()\n    print(\"Calendar clicked\")\nend\n\nawait win:showasync()",
       "__filename": "Calendar-onClick.html"
     },
     "selected": {
@@ -8922,6 +8952,7 @@
       "__description": "<br>This event is fired when the Groupbox is shown (with a call to <a href=\"./Groupbox-show.html\">Groupbox:show()</a> or setting the <a href=\"./Groupbox-visible.html\">Groupbox.visible</a> property to <span style=\"color:#ae81ff\">true</span>).",
       "__kind": "event",
       "__tinydesc": "Event fired when the Groupbox is shown",
+      "__example": "--! luart-extensions\nimport ui\n\n-- create a window\nlocal win = ui.Window(\"Groupbox:onShow() sample\", 320, 200)\nlocal groupbox = ui.Groupbox(win, \"Options\", 60, 60)\ngroupbox:hide()\n\n-- set a onShow() event\nfunction groupbox:onShow()\n    print(\"Groupbox is now shown\")\nend\n\nwin:show()\nsys.sleep(1000)\ngroupbox:show()\nawait win:showasync()",
       "__filename": "Groupbox-onShow.html"
     },
     "onMouseUp": {
@@ -8984,6 +9015,7 @@
       "__description": "<br>This event is fired when the Groupbox is hidden (with a call to <a href=\"./Groupbox-hide.html\">Groupbox:hide()</a> or setting the <a href=\"./Groupbox-visible.html\">Groupbox.visible</a> property to <span style=\"color:#ae81ff\">false</span>).",
       "__kind": "event",
       "__tinydesc": "Event fired when the Groupbox is hidden",
+      "__example": "--! luart-extensions\nimport ui\n\n-- create a window\nlocal win = ui.Window(\"Groupbox:onHide() sample\", 320, 200)\nlocal groupbox = ui.Groupbox(win, \"Options\", 60, 60)\n\n-- set a onHide() event\nfunction groupbox:onHide()\n    print(\"Groupbox is now hidden\")\nend\n\nwin:show()\nsys.sleep(1000)\ngroupbox:hide()\nawait win:showasync()",
       "__filename": "Groupbox-onHide.html"
     },
     "onMouseDown": {
@@ -9077,6 +9109,7 @@
       "__description": "<br>This event is fired when the user has clicked on the Groupbox.",
       "__kind": "event",
       "__tinydesc": "Event occurs when the user clicks on the Groupbox",
+      "__example": "--! luart-extensions\nimport ui\n\n-- create a window\nlocal win = ui.Window(\"Groupbox:onClick() sample\", 320, 200)\nlocal groupbox = ui.Groupbox(win, \"Options\", 60, 60)\n\n-- set a onClick() event\nfunction groupbox:onClick(x, y)\n    print(\"clicked at \"..x..\", \"..y)\nend\n\nawait win:showasync()",
       "__filename": "Groupbox-onClick.html"
     },
     "__type": "object",
@@ -9209,7 +9242,7 @@
     "__kind": "function",
     "__params": [
       {
-        "__description": "<p>Contains the content that will be dragged and dropped, among the following possible values :<ul><li>A <code>string</code> : to drag and drop text data</li><li>A <code>table</code> : to drag and drop a list of files and directories (using paths as <code>string</code>, <a href=\"File.html\"><i class=\"fas fas fa-file\"></i> File</a> or <a href=\"Directory.html\"><i class=\"fas fas fa-folder\"></i> Directory</a>).</li></ul></p>",
+        "__description": "<p>Contains the content that will be dragged and dropped, among the following possible values :<ul><li>A <code>string</code> : to drag and drop text data</li><li>A <code>table</code> : to drag and drop a list of files and directories (using paths as <code>string</code>, <a href=\"../sys/File.html\"><i class=\"fas fas fa-file\"></i> File</a> or <a href=\"../sys/Directory.html\"><i class=\"fas fas fa-folder\"></i> Directory</a>).</li></ul></p>",
         "__optional": false,
         "__color": "B1D928",
         "__name": "content"
@@ -9252,6 +9285,7 @@
       "__description": "<br>This event is fired when the user has clicked on the Tab.",
       "__kind": "event",
       "__tinydesc": "Event occurs when the user clicks on the Tab",
+      "__example": "--! luart-extensions\nimport ui\n\n-- create a window\nlocal win = ui.Window(\"Tab:onClick() sample\", 320, 200)\nlocal tab = ui.Tab(win, {\"Item 1\", \"Item 2\", \"Item 3\"}, 60, 60)\n\n-- set a onClick() event\nfunction tab:onClick(x, y)\n    print(\"clicked at \"..x..\", \"..y)\nend\n\nawait win:showasync()",
       "__filename": "Tab-onClick.html"
     },
     "show": {
@@ -9292,7 +9326,7 @@
     "__kind": "object",
     "items": {
       "__results": "<span style=\"color: #B1D928\">table</span>",
-      "__access": "read/write</span><span class=\"tag is-rounded is-small is-warning\" style=\"vertical-align: middle\" style=\"background:#F12D53\">iterable",
+      "__access": "read/write",
       "__kind": "property",
       "__name": "items",
       "__description": "<br>Provides access to the list of Tab items.<br>",
@@ -9366,6 +9400,7 @@
       "__description": "<br>This event is fired when the Tab is shown (with a call to <a href=\"./Tab-show.html\">Tab:show()</a> or setting the <a href=\"./Tab-visible.html\">Tab.visible</a> property to <span style=\"color:#ae81ff\">true</span>).",
       "__kind": "event",
       "__tinydesc": "Event fired when the Tab is shown",
+      "__example": "--! luart-extensions\nimport ui\n\n-- create a window\nlocal win = ui.Window(\"Tab:onShow() sample\", 320, 200)\nlocal tab = ui.Tab(win, {\"Item 1\", \"Item 2\", \"Item 3\"}, 60, 60)\ntab:hide()\n\n-- set a onShow() event\nfunction tab:onShow()\n    print(\"Tab is now shown\")\nend\n\nwin:show()\nsys.sleep(1000)\ntab:show()\nawait win:showasync()",
       "__filename": "Tab-onShow.html"
     },
     "onMouseUp": {
@@ -9541,6 +9576,7 @@
       "__description": "<br>This event is fired when the Tab is hidden (with a call to <a href=\"./Tab-hide.html\">Tab:hide()</a> or setting the <a href=\"./Tab-visible.html\">Tab.visible</a> property to <span style=\"color:#ae81ff\">false</span>).",
       "__kind": "event",
       "__tinydesc": "Event fired when the Tab is hidden",
+      "__example": "--! luart-extensions\nimport ui\n\n-- create a window\nlocal win = ui.Window(\"Tab:onHide() sample\", 320, 200)\nlocal tab = ui.Tab(win, {\"Item 1\", \"Item 2\", \"Item 3\"}, 60, 60)\n\n-- set a onHide() event\nfunction tab:onHide()\n    print(\"Tab is now hidden\")\nend\n\nwin:show()\nsys.sleep(1000)\ntab:hide()\nawait win:showasync()",
       "__filename": "Tab-onHide.html"
     },
     "fontsize": {
